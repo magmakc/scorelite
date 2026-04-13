@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}{{ task.title }} — Todo{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm {% if task.done %}border-success border-2{% endif %}">
+            <div class="card-header {% if task.done %}bg-success{% else %}bg-primary{% endif %} text-white d-flex justify-content-between align-items-center">
+                <h2 class="h5 mb-0">
+                    {% if task.done %}✅{% else %}📌{% endif %} Детали задачи
+                </h2>
+                {% if task.done %}
+                <span class="badge bg-light text-success">Выполнено</span>
+                {% else %}
+                <span class="badge bg-light text-primary">В работе</span>
+                {% endif %}
+            </div>
+            <div class="card-body">
+                <!-- Название -->
+                <h3 class="card-title {% if task.done %}text-success text-decoration-line-through{% endif %}">
+                    {{ task.title }}
+                </h3>
+
+                <hr>
+
+                <!-- Описание -->
+                <div class="mb-3">
+                    <strong>Описание:</strong>
+                    {% if task.description %}
+                    <p class="text-muted mt-1">{{ task.description }}</p>
+                    {% else %}
+                    <p class="text-muted mt-1"><em>Нет описания</em></p>
+                    {% endif %}
+                </div>
+
+                <!-- Дедлайн -->
+                <div class="mb-3">
+                    <strong>Дедлайн:</strong>
+                    {% if task.deadline %}
+                    <span class="ms-1">📅 {{ task.deadline.strftime("%d.%m.%Y") }}</span>
+                    {% else %}
+                    <span class="text-muted ms-1">Не указан</span>
+                    {% endif %}
+                </div>
+
+                <!-- Дата создания -->
+                <div class="mb-4">
+                    <strong>Создана:</strong>
+                    <span class="ms-1">{{ task.created_at.strftime("%d.%m.%Y %H:%M") }}</span>
+                </div>
+
+                <hr>
+
+                <!-- Кнопки действий -->
+                <div class="d-flex flex-wrap gap-2">
+                    {% if not task.done %}
+                    <!-- Кнопка «Выполнить» -->
+                    <form method="POST" action="{{ url_for('todo_mark_done', task_id=task.id) }}">
+                        <button type="submit" class="btn btn-success btn-lg">✓ Выполнить</button>
+                    </form>
+                    {% else %}
+                    <!-- Кнопка «Вернуть в работу» -->
+                    <form method="POST" action="{{ url_for('todo_toggle', task_id=task.id) }}">
+                        <button type="submit" class="btn btn-warning btn-lg">↩ Вернуть в работу</button>
+                    </form>
+                    {% endif %}
+
+                    <!-- Кнопка «Удалить» -->
+                    <form method="POST" action="{{ url_for('todo_delete', task_id=task.id) }}"
+                          onsubmit="return confirm('Удалить задачу «{{ task.title }}»?');">
+                        <button type="submit" class="btn btn-danger btn-lg">🗑 Удалить</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Навигация -->
+        <div class="d-flex justify-content-between mt-4">
+            <a href="{{ url_for('todo_list') }}" class="btn btn-outline-primary">← К списку задач</a>
+            <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">На главную</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

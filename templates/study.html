@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Обучение — ScoreLite{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <!-- Прогресс-бар -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="text-muted">Прогресс</span>
+                    <span class="badge bg-primary">{{ current_index + 1 }} / {{ total_cards }}</span>
+                </div>
+                <div class="progress" style="height: 10px;">
+                    <div class="progress-bar bg-primary" role="progressbar"
+                         style="width: {{ ((current_index + 1) / total_cards) * 100 }}%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Сообщение обратной связи -->
+        {% if feedback %}
+        <div class="alert alert-{{ feedback.type }} alert-dismissible fade show" role="alert">
+            <strong>{{ feedback.message }}</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Закрыть"></button>
+        </div>
+        {% endif %}
+
+        <!-- Карточка с вопросом -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-primary text-white">
+                <h2 class="h5 mb-0">Вопрос {{ current_index + 1 }}</h2>
+            </div>
+            <div class="card-body">
+                <p class="card-text fs-5 fw-bold text-center py-3">{{ card.question }}</p>
+            </div>
+        </div>
+
+        <!-- Форма ввода ответа -->
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('study') }}" novalidate>
+                    {{ form.hidden_tag() }}
+                    <div class="mb-3">
+                        {{ form.answer.label(class="form-label") }}
+                        {{ form.answer(class="form-control form-control-lg" + (" is-invalid" if form.answer.errors else ""), autofocus=True) }}
+                        {% if form.answer.errors %}
+                        <div class="invalid-feedback">
+                            {% for error in form.answer.errors %}
+                                {{ error }}
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="d-grid">
+                        {{ form.submit(class="btn btn-success btn-lg") }}
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Текущий счёт -->
+        <div class="text-center mt-3">
+            <span class="badge bg-info fs-6">Текущий счёт: {{ score }}</span>
+        </div>
+    </div>
+</div>
+
+<!-- Автофокус на поле ввода -->
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const answerField = document.querySelector('input[name="answer"]');
+        if (answerField) {
+            answerField.focus();
+        }
+    });
+</script>
+{% endblock %}
+{% endblock %}

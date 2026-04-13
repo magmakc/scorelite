@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Результаты — ScoreLite{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm text-center">
+            <div class="card-body py-5">
+                <h1 class="card-title mb-4">🎉 Сессия завершена!</h1>
+
+                <div class="display-4 mb-4">
+                    {% if score == total %}
+                    <span class="text-success">🏆</span>
+                    {% elif score >= total / 2 %}
+                    <span class="text-warning">👍</span>
+                    {% else %}
+                    <span class="text-danger">📚</span>
+                    {% endif %}
+                </div>
+
+                <p class="card-text fs-4">
+                    Вы ответили правильно на
+                    <strong class="text-primary">{{ score }}</strong>
+                    из
+                    <strong>{{ total }}</strong>
+                    вопросов.
+                </p>
+
+                <!-- Визуализация результата -->
+                <div class="progress mb-4" style="height: 25px;">
+                    <div class="progress-bar
+                        {% if score == total %}bg-success
+                        {% elif score >= total / 2 %}bg-warning
+                        {% else %}bg-danger{% endif %}"
+                         role="progressbar"
+                         style="width: {{ (score / total) * 100 }}%"
+                         aria-valuenow="{{ score }}"
+                         aria-valuemin="0"
+                         aria-valuemax="{{ total }}">
+                        {{ "%.1f"|format((score / total) * 100) }}%
+                    </div>
+                </div>
+
+                <p class="text-muted mb-4">
+                    {% if score == total %}
+                    Отличный результат! Все ответы верные!
+                    {% elif score >= total / 2 %}
+                    Хороший результат! Продолжайте тренироваться!
+                    {% else %}
+                    Не расстраивайтесь, практика ведёт к совершенству!
+                    {% endif %}
+                </p>
+
+                <a href="{{ url_for('index') }}" class="btn btn-primary btn-lg">
+                    На главную
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

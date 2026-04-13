@@ -1,0 +1,137 @@
+/* Минимальные кастомные стили для флеш-карточек */
+
+/* === ГРАДИЕНТНЫЙ ХЕДЕР === */
+.navbar.bg-primary {
+    background: linear-gradient(135deg, #4a6cf7 0%, #7b2ff7 100%) !important;
+}
+
+/* === ГРАДИЕНТНЫЕ КНОПКИ === */
+.btn-primary {
+    background: linear-gradient(135deg, #4a6cf7 0%, #7b2ff7 100%);
+    border: none;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #3a5ce5 0%, #6a1fe0 100%);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    border: none;
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    border: none;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    border: none;
+}
+
+.btn-warning:hover {
+    background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+}
+
+/* === ГРАДИЕНТНЫЕ ЗАГОЛОВКИ КАРТОЧЕК === */
+.card-header.bg-primary {
+    background: linear-gradient(135deg, #4a6cf7 0%, #7b2ff7 100%) !important;
+    border: none;
+}
+
+.card-header.bg-success {
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%) !important;
+    border: none;
+}
+
+/* === ПРОГРЕСС-БАР === */
+.progress-bar.bg-primary {
+    background: linear-gradient(135deg, #4a6cf7 0%, #7b2ff7 100%) !important;
+}
+
+/* === BADGE === */
+.badge.bg-primary {
+    background: linear-gradient(135deg, #4a6cf7 0%, #7b2ff7 100%) !important;
+}
+
+/* === УЛУЧШАЕМ ЧИТАЕМОСТЬ НА МОБИЛЬНЫХ УСТРОЙСТВАХ === */
+@media (max-width: 576px) {
+    .card-body {
+        padding: 1rem;
+    }
+
+    .display-4 {
+        font-size: 2.5rem;
+    }
+
+    .fs-4 {
+        font-size: 1.1rem;
+    }
+
+    .fs-5 {
+        font-size: 1rem;
+    }
+
+    table {
+        font-size: 0.875rem;
+    }
+}
+
+/* Делаем карточки более выразительными */
+.card {
+    border-radius: 0.5rem;
+}
+
+.card-header {
+    border-radius: 0.5rem 0.5rem 0 0 !important;
+}
+
+/* Анимация для сообщений обратной связи */
+.alert {
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Улучшаем прогресс-бар */
+.progress {
+    border-radius: 0.5rem;
+}
+
+/* Стили для таблицы рекордов */
+.table-responsive {
+    border-radius: 0 0 0.5rem 0.5rem;
+}
+
+/* Hover-эффект для кнопок */
+.btn {
+    transition: transform 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}

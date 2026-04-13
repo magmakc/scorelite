@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Новая задача — Todo{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-success text-white">
+                <h2 class="h5 mb-0">➕ Новая задача</h2>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('todo_add') }}" novalidate>
+                    {{ form.hidden_tag() }}
+
+                    <!-- Название -->
+                    <div class="mb-3">
+                        {{ form.title.label(class="form-label") }}
+                        {{ form.title(class="form-control" + (" is-invalid" if form.title.errors else "")) }}
+                        {% if form.title.errors %}
+                        <div class="invalid-feedback">
+                            {% for error in form.title.errors %}
+                                {{ error }}
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Описание -->
+                    <div class="mb-3">
+                        {{ form.description.label(class="form-label") }}
+                        {{ form.description(class="form-control" + (" is-invalid" if form.description.errors else "")) }}
+                        {% if form.description.errors %}
+                        <div class="invalid-feedback">
+                            {% for error in form.description.errors %}
+                                {{ error }}
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Дедлайн -->
+                    <div class="mb-4">
+                        {{ form.deadline.label(class="form-label") }}
+                        {{ form.deadline(class="form-control" + (" is-invalid" if form.deadline.errors else "")) }}
+                        {% if form.deadline.errors %}
+                        <div class="invalid-feedback">
+                            {% for error in form.deadline.errors %}
+                                {{ error }}
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Кнопки -->
+                    <div class="d-flex gap-2">
+                        {{ form.submit(class="btn btn-success btn-lg flex-grow-1") }}
+                        <a href="{{ url_for('todo_list') }}" class="btn btn-outline-secondary btn-lg">Отмена</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- На главную -->
+        <div class="text-center mt-4">
+            <a href="{{ url_for('index') }}" class="btn btn-link">← На главную</a>
+        </div>
+    </div>
+</div>
+
+<!-- Автофокус на поле названия -->
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const titleField = document.querySelector('input[name="title"]');
+        if (titleField) {
+            titleField.focus();
+        }
+    });
+</script>
+{% endblock %}
+{% endblock %}

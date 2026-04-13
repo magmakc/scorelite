@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}Список задач — Todo{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10 col-lg-8">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="h3 mb-0">📋 Список задач</h1>
+            <a href="{{ url_for('todo_add') }}" class="btn btn-success">+ Новая задача</a>
+        </div>
+
+        <!-- Flash-сообщения -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        {% if tasks %}
+        <!-- Статистика -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-body py-2">
+                <div class="row text-center">
+                    <div class="col-4">
+                        <span class="text-muted">Всего:</span>
+                        <strong>{{ tasks|length }}</strong>
+                    </div>
+                    <div class="col-4">
+                        <span class="text-muted">Активных:</span>
+                        <strong class="text-primary">{{ tasks|selectattr('done', 'equalto', false)|list|length }}</strong>
+                    </div>
+                    <div class="col-4">
+                        <span class="text-muted">Выполнено:</span>
+                        <strong class="text-success">{{ tasks|selectattr('done', 'equalto', true)|list|length }}</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Список задач -->
+        {% for task in tasks %}
+        <div class="card shadow-sm mb-3 {% if task.done %}border-success{% endif %}">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <!-- Чекбокс -->
+                    <form method="POST" action="{{ url_for('todo_toggle', task_id=task.id) }}" class="me-3">
+                        <div class="form-check mb-0">
+                            <input class="form-check-input" type="checkbox" 
+                                   id="task-{{ task.id }}" 
+                                   {% if task.done %}checked{% endif %}
+                                   onchange="this.form.submit()">
+                        </div>
+                    </form>
+
+                    <!-- Информация о задаче -->
+                    <div class="flex-grow-1">
+                        <a href="{{ url_for('todo_detail', task_id=task.id) }}" class="text-decoration-none">
+                            <h5 class="mb-1 {% if task.done %}text-success text-decoration-line-through{% endif %}">
+                                {{ task.title }}
+                            </h5>
+                        </a>
+                        {% if task.deadline %}
+                        <small class="text-muted">
+                            📅 {{ task.deadline.strftime("%d.%m.%Y") }}
+                            {% if task.deadline < today and not task.done %}
+                            <span class="text-danger fw-bold">(просрочено!)</span>
+                            {% endif %}
+                        </small>
+                        {% endif %}
+                    </div>
+
+                    <!-- Статус -->
+                    <div>
+                        {% if task.done %}
+                        <span class="badge bg-success">✓ Выполнено</span>
+                        {% else %}
+                        <span class="badge bg-warning text-dark">⏳ В работе</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+        {% else %}
+        <div class="card shadow-sm text-center py-5">
+            <div class="card-body">
+                <div class="display-4 mb-3">📭</div>
+                <h3>Задач пока нет</h3>
+                <p class="text-muted">Создайте первую задачу!</p>
+                <a href="{{ url_for('todo_add') }}" class="btn btn-success btn-lg">+ Создать задачу</a>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- На главную -->
+        <div class="text-center mt-4">
+            <a href="{{ url_for('index') }}" class="btn btn-outline-primary">← На главную</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
